@@ -17,3 +17,6 @@ Glue-компрессор (bus compressor), VST3 и Standalone, C++ / JUCE. [Eng
 ## Сборка под Windows
 Visual Studio 2022 (C++), CMake, Git. Запустите `build_windows.bat` и скопируйте
 `build-win\GluBus_artefacts\Release\VST3\GluBus.vst3` в `C:\Program Files\Common Files\VST3`.
+
+## Лицензия
+GNU Affero General Public License v3.0 — см. [LICENSE](LICENSE).

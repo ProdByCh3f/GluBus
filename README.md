@@ -33,4 +33,4 @@ Run the resulting `GluBusTests`. It checks compression, release, latency alignme
 Version 1.2.0. Tests and pluginval (strictness 10) pass on Linux. Screenshots come from the Linux build.
 
 ## License
-JUCE is dual-licensed (AGPLv3 / commercial). An open-source release without a commercial JUCE licence must be AGPLv3-compatible.
+Licensed under the GNU Affero General Public License v3.0 — see [LICENSE](LICENSE).
