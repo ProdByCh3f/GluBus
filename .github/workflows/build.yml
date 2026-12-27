@@ -60,7 +60,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path (Join-Path $stage 'VST3') | Out-Null
           Copy-Item -Recurse 'build\GluBus_artefacts\Release\VST3\GluBus.vst3' (Join-Path $stage 'VST3\')
           Copy-Item 'build\GluBus_artefacts\Release\Standalone\GluBus.exe' $stage
-          Copy-Item 'README.md','README.ru.md','LICENSE' $stage
+          Copy-Item 'README.md','LICENSE' $stage
           Compress-Archive -Path "$stage\*" -DestinationPath "dist\GluBus-$ver-Windows.zip"
 
       - name: Upload build artifacts

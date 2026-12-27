@@ -1,33 +1,23 @@
-# GluBus — установка за 3 шага (Windows)
+# GluBus — install in 3 steps (Windows)
 
-**GluBus** — VST3 glue-компрессор (шина/мастер-компрессор) для FL Studio, Ableton Live, Cubase, REAPER, Bitwig и других DAW. Ничего собирать и компилировать не нужно.
+**GluBus** is a VST3 glue / bus compressor for FL Studio, Ableton Live, Cubase, REAPER, Bitwig and other DAWs. Nothing to compile or build.
 
-## Как установить
+## How to install
 
-1. Скачайте **`GluBus-{{VERSION}}-Setup.exe`** ниже (в разделе **Assets**).
-2. Запустите его. Если Windows спросит *«Установить для всех пользователей / только для меня»* — выберите **«Только для меня»**, пароль администратора не нужен. Далее нажимайте «Далее» → «Установить».
-   - Если Windows покажет предупреждение «Неизвестный издатель» (SmartScreen), нажмите **«Дополнительно» → «Выполнить в любом случае»**: установщик не подписан платным сертификатом, но сборка делается прямо в GitHub Actions из открытого кода.
-3. **Откройте DAW и обновите список плагинов**, затем загрузите **GluBus** (раздел *Dynamics / Compressors*):
-   - **FL Studio:** `Options → Manage plugins → Find missing plugins` (или `Refresh plugin list`), затем добавьте GluBus в микшер.
+1. Download **`GluBus-{{VERSION}}-Setup.exe`** from **Assets** below and run it. When Windows asks, choose **"Install just for me"** — no administrator password is needed.
+   - If Windows SmartScreen shows an "Unknown publisher" warning, click **More info → Run anyway**. The installer is built from this open-source repo in GitHub Actions and is not code-signed with a paid certificate.
+2. **Rescan plugins in your DAW**, then load **GluBus** under *Dynamics / Compressors*:
+   - **FL Studio:** `Options → Manage plugins → Find missing plugins` (or `Refresh plugin list`), then add GluBus in the mixer.
    - **Ableton Live:** `Options → Preferences → Plug-ins → VST3 → Rescan`.
-   - **Cubase / REAPER / Bitwig / Studio One:** «Rescan Plugins» / «Пересканировать плагины» в менеджере плагинов.
+   - **Cubase / REAPER / Bitwig / Studio One:** use "Rescan Plugins" in the plugin manager.
+3. Done! The installer places `GluBus.vst3` in `%LOCALAPPDATA%\Programs\Common\VST3\GluBus.vst3` ("just for me") or `C:\Program Files\Common Files\VST3\GluBus.vst3` ("for all users"). It also optionally installs **GluBus.exe**, a standalone app so you can audition the compressor without a DAW.
 
-Готово! Плагин ставится в `C:\Users\<ВашеИмя>\AppData\Local\Programs\Common\VST3\GluBus.vst3` (при установке «только для меня») или в `C:\Program Files\Common Files\VST3\GluBus.vst3` (для всех). Вместе с VST3 по желанию ставится и отдельная программа **GluBus.exe** — её можно открыть без DAW, чтобы сразу послушать компрессор.
+### If the plugin doesn't show up in your DAW
+- Restart your DAW after rescanning.
+- Make sure VST3 scanning is enabled in your DAW's plugin settings (not only VST2).
+- Check that the whole `GluBus.vst3` folder sits in one of the VST3 folders above; when installing manually from the ZIP, keep the `VST3\GluBus.vst3\...` structure intact.
+- Uninstall via Windows Settings → Apps → GluBus (or the *Uninstall GluBus* Start Menu shortcut).
 
-### Если плагин не появился в DAW
-- Перезапустите DAW после обновления списка плагинов.
-- Проверьте, что в настройках DAW включён поиск **VST3** (не только VST2).
-- Убедитесь, что папка `GluBus.vst3` лежит в одной из двух папок выше; при ручной установке распакуйте **GluBus-{{VERSION}}-Windows.zip** целиком, сохранив структуру `VST3\GluBus.vst3\...`.
-- Удалить плагин можно через «Панель управления → Программы и компоненты → GluBus» (или ярлык *Uninstall GluBus* в меню «Пуск»).
+Prefer no installer? Download **`GluBus-{{VERSION}}-Windows.zip`** and copy the whole `GluBus.vst3` folder into `%LOCALAPPDATA%\Programs\Common\VST3` or `C:\Program Files\Common Files\VST3`.
 
----
-
-## Quick start (English)
-
-1. Download **`GluBus-{{VERSION}}-Setup.exe`** from **Assets** below and run it. Choose **"Install just for me"** if you're the only user of this PC (no admin rights needed). If Windows SmartScreen warns about an unknown publisher, click **More info → Run anyway**.
-2. Open your DAW, **rescan plugins**, and load **GluBus** under *Dynamics / Compressors*.
-   - **FL Studio:** `Options → Manage plugins → Find missing plugins`
-   - **Ableton Live:** `Options → Preferences → Plug-ins → VST3 → Rescan`
-3. Prefer no installer? Download **`GluBus-{{VERSION}}-Windows.zip`** and copy the whole `GluBus.vst3` folder into `%LOCALAPPDATA%\Programs\Common\VST3` or `C:\Program Files\Common Files\VST3`.
-
-Full guide: [README.md](https://github.com/ProdByCh3f/GluBus/blob/main/README.md) · [README.ru.md](https://github.com/ProdByCh3f/GluBus/blob/main/README.ru.md)
+Full README: https://github.com/ProdByCh3f/GluBus/blob/main/README.md

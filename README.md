@@ -1,6 +1,6 @@
 # GluBus
 
-Glue (bus) compressor plugin — **VST3** and Standalone, written in C++ with JUCE. [Русская версия](README.ru.md)
+Glue (bus) compressor plugin — **VST3** and Standalone, written in C++ with JUCE.
 
 ![Dark theme, gain reduction meter](docs/dark-gr.png)
 ![Retro theme, VU meter](docs/retro-vu.png)
