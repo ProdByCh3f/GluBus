@@ -1,13 +1,91 @@
-name: Windows VST3
-on: [push, workflow_dispatch]
+name: Build & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
 jobs:
-  build:
+  windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -B build -A x64
-      - run: cmake --build build --config Release --target GluBus_VST3 GluBus_Standalone
-      - uses: actions/upload-artifact@v4
+
+      - name: Determine version
+        id: version
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF -match '^refs/tags/v(.+)$') {
+            $ver = $Matches[1]
+          } else {
+            $ver = (Select-String -Path CMakeLists.txt -Pattern 'project\(GluBus VERSION ([0-9.]+)').Matches[0].Groups[1].Value
+          }
+          "version=$ver" >> $env:GITHUB_OUTPUT
+          Write-Host "GluBus version: $ver"
+
+      - name: Configure
+        run: cmake -B build -A x64
+
+      - name: Build VST3 and Standalone
+        run: cmake --build build --config Release --target GluBus_VST3 GluBus_Standalone
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP 'innosetup-6.7.4.exe'
+          Invoke-WebRequest -Uri 'https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe' -OutFile $installer
+          $p = Start-Process -FilePath $installer -ArgumentList '/VERYSILENT','/NORESTART','/NOICONS' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Inno Setup install failed: $($p.ExitCode)" }
+          Add-Content -Path $env:GITHUB_PATH -Value 'C:\Program Files (x86)\Inno Setup 6'
+
+      - name: Build setup installer
+        shell: pwsh
+        run: |
+          & iscc `
+            "/DMyAppVersion=${{ steps.version.outputs.version }}" `
+            "/DSourceDir=${{ github.workspace }}\build\GluBus_artefacts\Release" `
+            "/DOutputDir=${{ github.workspace }}\dist" `
+            installer\GluBus.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed: $LASTEXITCODE" }
+
+      - name: Build portable ZIP
+        shell: pwsh
+        run: |
+          $ver = '${{ steps.version.outputs.version }}'
+          $stage = Join-Path $env:RUNNER_TEMP 'GluBus-portable'
+          New-Item -ItemType Directory -Force -Path (Join-Path $stage 'VST3') | Out-Null
+          Copy-Item -Recurse 'build\GluBus_artefacts\Release\VST3\GluBus.vst3' (Join-Path $stage 'VST3\')
+          Copy-Item 'build\GluBus_artefacts\Release\Standalone\GluBus.exe' $stage
+          Copy-Item 'README.md','README.ru.md','LICENSE' $stage
+          Compress-Archive -Path "$stage\*" -DestinationPath "dist\GluBus-$ver-Windows.zip"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
         with:
           name: GluBus-Windows
-          path: build/GluBus_artefacts/Release
+          path: |
+            dist\*.exe
+            dist\*.zip
+
+      - name: Prepare release notes
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $notes = (Get-Content -Raw .github/RELEASE_BODY.md).Replace('{{VERSION}}', '${{ steps.version.outputs.version }}')
+          Set-Content -Path (Join-Path $env:RUNNER_TEMP 'RELEASE_BODY.md') -Value $notes -Encoding UTF8
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: GluBus ${{ steps.version.outputs.version }}
+          body_path: ${{ runner.temp }}/RELEASE_BODY.md
+          generate_release_notes: true
+          files: |
+            dist\GluBus-${{ steps.version.outputs.version }}-Setup.exe
+            dist\GluBus-${{ steps.version.outputs.version }}-Windows.zip
+          fail_on_unmatched_files: true
