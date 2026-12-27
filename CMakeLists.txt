@@ -14,8 +14,8 @@ else()
 endif()
 
 juce_add_plugin(GluBus
-  PRODUCT_NAME "GluBus" COMPANY_NAME "Mucha"
-  PLUGIN_MANUFACTURER_CODE Much PLUGIN_CODE Glue
+  PRODUCT_NAME "GluBus" COMPANY_NAME "Haute Audio"
+  PLUGIN_MANUFACTURER_CODE Haut PLUGIN_CODE Glue
   FORMATS VST3 Standalone VST3_CATEGORIES Fx Dynamics)
 target_sources(GluBus PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)
 target_compile_definitions(GluBus PUBLIC JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 $<$<BOOL:${GLUBUS_TESTS}>:JUCE_MODAL_LOOPS_PERMITTED=1>)

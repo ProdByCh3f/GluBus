@@ -13,7 +13,7 @@
 #endif
 
 #define MyAppName "GluBus"
-#define MyAppPublisher "Mucha"
+#define MyAppPublisher "Haute Audio"
 #define MyAppURL "https://github.com/ProdByCh3f/GluBus"
 
 [Setup]
@@ -49,8 +49,6 @@ WelcomeLabel1=GluBus {#MyAppVersion} - VST3 glue compressor
 WelcomeLabel2=This installs the VST3 plugin for your DAW (FL Studio, Ableton Live, Cubase, REAPER, Bitwig Studio, ...) and optionally the standalone app.{n}{n}When Windows asks, choose "Install just for me" if you are the only person using this computer - no administrator password is needed.
 VST3Component=GluBus VST3 plugin (needed for your DAW)
 StandaloneComponent=GluBus standalone app (can be used without a DAW)
-FinishedHeadingLabel=GluBus is installed - one last step!
-DoneNote=Open your DAW and rescan plugins, then load GluBus under Dynamics / Compressors.{n}{n}FL Studio: Options > Manage plugins > Find missing plugins (or Refresh plugin list).{n}Ableton Live: Options > Preferences > Plug-ins > VST3 > Rescan.{n}Other DAWs: use "Rescan plugins" in the plugin manager.{n}{n}Quick guide: {#MyAppURL}/releases
 
 [Components]
 Name: "vst3"; Description: "{cm:VST3Component}"; Types: full compact custom; Flags: fixed
@@ -70,8 +68,8 @@ Name: "{autodesktop}\GluBus"; Filename: "{app}\GluBus.exe"; Tasks: desktopicon; 
 Name: "{group}\Uninstall GluBus"; Filename: "{uninstallexe}"
 
 [Registry]
-Root: HKLM; Subkey: "Software\Mucha\GluBus"; ValueType: string; ValueName: "VST3Dir"; ValueData: "{code:GetVST3Dir}"; Flags: uninsdeletekeyifempty; Check: IsAdminInstallMode
-Root: HKCU; Subkey: "Software\Mucha\GluBus"; ValueType: string; ValueName: "VST3Dir"; ValueData: "{code:GetVST3Dir}"; Flags: uninsdeletekeyifempty; Check: not IsAdminInstallMode
+Root: HKLM; Subkey: "Software\Haute Audio\GluBus"; ValueType: string; ValueName: "VST3Dir"; ValueData: "{code:GetVST3Dir}"; Flags: uninsdeletekeyifempty; Check: IsAdminInstallMode
+Root: HKCU; Subkey: "Software\Haute Audio\GluBus"; ValueType: string; ValueName: "VST3Dir"; ValueData: "{code:GetVST3Dir}"; Flags: uninsdeletekeyifempty; Check: not IsAdminInstallMode
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{code:GetUninstallVST3Dir}\GluBus.vst3"
@@ -80,9 +78,9 @@ Type: filesandordirs; Name: "{code:GetUninstallVST3Dir}\GluBus.vst3"
 function GetAppDir(Param: string): string;
 begin
   if IsAdminInstallMode then
-    Result := ExpandConstant('{commonpf64}\Mucha\GluBus')
+    Result := ExpandConstant('{commonpf64}\Haute Audio\GluBus')
   else
-    Result := ExpandConstant('{localappdata}\Programs\Mucha\GluBus');
+    Result := ExpandConstant('{localappdata}\Programs\Haute Audio\GluBus');
 end;
 
 function GetVST3Dir(Param: string): string;
@@ -109,17 +107,9 @@ begin
   Result := GetVST3Dir('');
   if IsAdminInstallMode then
   begin
-    if RegQueryStringValue(HKLM, 'Software\Mucha\GluBus', 'VST3Dir', Found) then
+    if RegQueryStringValue(HKLM, 'Software\Haute Audio\GluBus', 'VST3Dir', Found) then
       Result := Found;
   end
-  else if RegQueryStringValue(HKCU, 'Software\Mucha\GluBus', 'VST3Dir', Found) then
+  else if RegQueryStringValue(HKCU, 'Software\Haute Audio\GluBus', 'VST3Dir', Found) then
     Result := Found;
-end;
-
-procedure CurStepChanged(CurStep: TSetupStep);
-begin
-  { CustomMessage returns the text for the currently selected language. }
-  if (CurStep = ssDone) and (not WizardSilent) then
-    MsgBox(CustomMessage('FinishedHeadingLabel') + #13#10#13#10 +
-      CustomMessage('DoneNote'), mbInformation, MB_OK);
 end;
